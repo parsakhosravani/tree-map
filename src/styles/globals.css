@@ -3,30 +3,103 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --text: #16181d;
+  --muted: #5f6672;
+  --line: #e3e6eb;
+  --accent: #4f6bed;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
+    --bg: #0f1115;
+    --surface: #171a20;
+    --text: #eceef2;
+    --muted: #9aa1ad;
+    --line: #2a2f38;
+    --accent: #8fa2ff;
   }
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
-canvas {
-  max-width: 100%;
-  height: auto;
+/* Treemap */
+.tm-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+.tm-crumbs button {
+  color: var(--accent);
+  border-radius: 4px;
+  padding: 0 2px;
+}
+.tm-crumbs button:hover { text-decoration: underline; }
+.tm-sep { color: var(--muted); margin: 0 4px; }
+.tm-total {
+  margin-left: auto;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tm-canvas {
+  position: relative;
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.tm-tile { outline: none; }
+.tm-tile > rect { transition: filter 120ms ease; }
+.tm-tile:hover > rect,
+.tm-tile:focus-visible > rect { filter: brightness(1.08); }
+.tm-tile:focus-visible > rect { stroke: var(--text); stroke-width: 2; }
+.tm-drillable { cursor: zoom-in; }
+
+.tm-label {
+  fill: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  pointer-events: none;
+}
+.tm-value {
+  fill: rgba(255, 255, 255, 0.78);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.tm-leaf-label {
+  fill: rgba(255, 255, 255, 0.92);
+  font-size: 11px;
+  pointer-events: none;
+}
+
+.tm-tip {
+  position: absolute;
+  pointer-events: none;
+  max-width: 220px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+.tm-tip-path { opacity: 0.75; margin-bottom: 2px; }
+.tm-tip-value { font-size: 14px; font-weight: 600; }
+.tm-tip-value span { font-weight: 400; opacity: 0.75; font-size: 12px; }
+
+.tm-hint {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
 }

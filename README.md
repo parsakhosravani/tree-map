@@ -1,40 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# Treemap
 
-## Getting Started
+A zoomable treemap for React, with no chart library.
 
-First, run the development server:
+- **Squarified layout:** tiles stay close to square so labels are readable, instead of thin slivers.
+- **Two levels at once:** each group shows its children inside it.
+- **Drill down:** click a group to zoom in. Use the breadcrumb or press <kbd>Esc</kbd> to go back.
+- **Hover details:** the tooltip shows the full path, the value and its share of the total.
+- **Responsive:** fills its container's width and redraws on resize.
+- **Accessible:** tiles are focusable buttons with labels, and <kbd>Enter</kbd> opens a group.
+- **Light and dark** themes follow the system setting.
+- **Bring your own data:** paste any JSON tree on the demo page.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Use the component
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+```tsx
+import Treemap, { type TreemapNode } from "./components/Treemap";
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+const data: TreemapNode = {
+  name: "Budget",
+  children: [
+    { name: "Engineering", children: [{ name: "Web", value: 30 }, { name: "Mobile", value: 20 }] },
+    { name: "Marketing", value: 25 },
+  ],
+};
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+<Treemap data={data} height={520} formatValue={(v) => `$${v}k`} />;
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `data` | `TreemapNode` | — | `{ name, value? , children? }`. Leaves need a `value`. |
+| `height` | `number` | `560` | Height in px. The width always fills the container. |
+| `formatValue` | `(v: number) => string` | `toLocaleString` | How values are shown in labels and tooltips. |
 
-## Learn More
+## How it's built
 
-To learn more about Next.js, take a look at the following resources:
+| File | What it does |
+| --- | --- |
+| `src/lib/squarify.ts` | The layout: the squarified algorithm (Bruls, Huizing & van Wijk) as a pure function |
+| `src/components/Treemap.tsx` | The SVG component: drill-down, tooltip, keyboard handling and resize |
+| `src/data/samples.ts` | Demo datasets |
+| `src/pages/index.tsx` | Demo page with a dataset switcher and a JSON editor |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+Built with Next.js, React 19, TypeScript and Tailwind CSS.
