@@ -125,7 +125,94 @@ export const bundleSize: TreemapNode = {
   ],
 };
 
-export const samples = {
-  "Company budget": companyBudget,
-  "JS bundle (KB)": bundleSize,
-} satisfies Record<string, TreemapNode>;
+/** An illustrative laptop disk (GB), four levels deep. */
+export const diskUsage: TreemapNode = {
+  name: "Macintosh HD",
+  children: [
+    {
+      name: "Users",
+      children: [
+        {
+          name: "alex",
+          children: [
+            {
+              name: "Movies",
+              children: [
+                { name: "Holiday 2025.mov", value: 38 },
+                { name: "Screen recordings", value: 14 },
+                { name: "Exports", value: 22 },
+              ],
+            },
+            {
+              name: "Photos Library",
+              children: [
+                { name: "Originals", value: 61 },
+                { name: "Thumbnails", value: 6 },
+                { name: "Database", value: 2 },
+              ],
+            },
+            {
+              name: "Developer",
+              children: [
+                { name: "node_modules (all)", value: 27 },
+                { name: "Docker images", value: 33 },
+                { name: "Xcode DerivedData", value: 19 },
+                { name: "Repos", value: 11 },
+              ],
+            },
+            {
+              name: "Documents",
+              children: [
+                { name: "Work", value: 8 },
+                { name: "Personal", value: 4 },
+                { name: "Scans", value: 3 },
+              ],
+            },
+            { name: "Downloads", value: 17 },
+            { name: "Music", value: 12 },
+          ],
+        },
+        { name: "Shared", value: 3 },
+      ],
+    },
+    {
+      name: "Applications",
+      children: [
+        { name: "Xcode", value: 14 },
+        { name: "Adobe", value: 11 },
+        { name: "Games", value: 24 },
+        { name: "Browsers", value: 2 },
+        { name: "Other apps", value: 9 },
+      ],
+    },
+    {
+      name: "System",
+      children: [
+        { name: "macOS", value: 16 },
+        { name: "Caches", value: 7 },
+        { name: "Swap & sleep image", value: 9 },
+      ],
+    },
+    {
+      name: "Library",
+      children: [
+        { name: "Caches", value: 8 },
+        { name: "Application Support", value: 13 },
+        { name: "Logs", value: 1 },
+      ],
+    },
+  ],
+};
+
+export interface Sample {
+  id: string;
+  label: string;
+  data: TreemapNode;
+  format: (v: number) => string;
+}
+
+export const samples: Sample[] = [
+  { id: "budget", label: "Company budget", data: companyBudget, format: (v) => `$${v.toLocaleString()}k` },
+  { id: "bundle", label: "JS bundle", data: bundleSize, format: (v) => `${v.toLocaleString()} KB` },
+  { id: "disk", label: "Disk usage", data: diskUsage, format: (v) => `${v.toLocaleString()} GB` },
+];
